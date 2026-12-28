@@ -18,15 +18,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Stage static site
-        run: |
-          mkdir _site
-          rsync -a --exclude='.git' --exclude='.github' --exclude='_site' ./ _site/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
 
       - name: Deploy preview to Netlify
         uses: nwtgck/actions-netlify@v3
         with:
-          publish-dir: '_site'
+          publish-dir: 'dist'
           production-deploy: false
           deploy-message: "Preview for PR #${{ github.event.pull_request.number }}"
           alias: deploy-preview-${{ github.event.pull_request.number }}
@@ -38,3 +40,7 @@ jobs:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
         timeout-minutes: 5
+
+      # After the deploy, so a failing check still leaves a preview to look at.
+      - run: npx playwright install --with-deps chromium
+      - run: npm test

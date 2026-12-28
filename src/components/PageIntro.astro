@@ -1,0 +1,14 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<section class="on-dark" data-intro>
+  <div class="wrap py-10 md:py-14">
+    <h1 class="max-w-3xl text-[clamp(2rem,5vw,3.25rem)]">{title}</h1>
+    <div class="mt-4 max-w-2xl text-lg text-cream/85"><slot /></div>
+  </div>
+</section>

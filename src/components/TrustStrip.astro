@@ -1,0 +1,21 @@
+---
+const facts = [
+  { title: 'No placement, no fee', detail: "If you don't hire, you pay nothing." },
+  { title: '6-month guarantee', detail: 'We source a replacement at no extra fee.' },
+  { title: 'One-time fee', detail: 'No monthly markup, no ongoing cost.' },
+  { title: 'Cross Ledger LLC', detail: 'A Wyoming, USA company.' },
+];
+---
+
+<section aria-label="Our terms at a glance" class="border-b border-rule bg-cream-dark">
+  <ul class="wrap grid grid-cols-2 gap-x-6 gap-y-5 py-7 lg:grid-cols-4">
+    {
+      facts.map((fact) => (
+        <li>
+          <p class="font-bold text-brown">{fact.title}</p>
+          <p class="mt-0.5 text-sm text-ink-soft">{fact.detail}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

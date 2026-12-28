@@ -1,0 +1,62 @@
+---
+import { legalNav, mainNav, site } from '../data/site';
+
+const siteNav = [...mainNav, { href: '/faq.html', label: 'FAQ' }];
+const year = new Date().getFullYear();
+---
+
+<footer class="on-dark border-t border-cream/15 !bg-brown-ink" data-footer>
+  <div class="wrap grid grid-cols-2 gap-x-6 gap-y-8 py-10 md:grid-cols-[1.4fr_1fr_1fr] md:py-14">
+    <div class="col-span-2 md:col-span-1">
+      <p class="text-xl font-extrabold tracking-tight">Cross Ledger</p>
+      <p class="mt-2 max-w-sm text-sm text-cream/80">
+        We place bookkeepers and staff accountants from Latin America with US accounting firms and
+        small businesses. We do not provide bookkeeping or accounting services directly.
+      </p>
+      <a href={`mailto:${site.email}`} class="footer-link mt-2 break-all font-semibold">{site.email}</a>
+      <a href={site.instagram} target="_blank" rel="noopener" class="footer-link gap-2.5">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+          <circle cx="12" cy="12" r="4.2"></circle>
+          <circle cx="17.3" cy="6.7" r="0.6" fill="currentColor"></circle>
+        </svg>
+        Instagram
+      </a>
+    </div>
+
+    <nav aria-label="Footer">
+      <h2 class="font-sans text-base font-bold">Hiring</h2>
+      {siteNav.map((item) => <a href={item.href} class="footer-link">{item.label}</a>)}
+    </nav>
+
+    <div>
+      <nav aria-label="Candidates">
+        <h2 class="font-sans text-base font-bold">Looking for work?</h2>
+        <a href="/careers/" class="footer-link">Careers for candidates</a>
+      </nav>
+      <nav aria-label="Legal" class="mt-5">
+        <h2 class="font-sans text-base font-bold">Legal</h2>
+        {legalNav.map((item) => <a href={item.href} class="footer-link">{item.label}</a>)}
+      </nav>
+    </div>
+  </div>
+
+  <div class="border-t border-cream/15">
+    <p class="wrap py-5 text-sm text-cream/75">© {year} {site.legalName}, Wyoming, USA</p>
+  </div>
+</footer>
+
+<style>
+  .footer-link {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    font-size: 0.95rem;
+    color: rgb(253 248 240 / 0.85);
+  }
+
+  .footer-link:hover {
+    color: var(--color-copper-light);
+    text-decoration: underline;
+  }
+</style>

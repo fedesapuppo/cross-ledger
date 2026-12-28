@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import { founders } from '../data/founders';
+
+interface Props {
+  /** The home shows a shorter line per founder. */
+  short?: boolean;
+}
+
+const { short = false } = Astro.props;
+---
+
+<ul class="grid gap-7 md:grid-cols-2 md:gap-10">
+  {
+    founders.map((founder) => (
+      <li class="flex items-start gap-4 sm:gap-6">
+        <Image
+          src={founder.photo}
+          alt={`Portrait of ${founder.name}`}
+          widths={[160, 320]}
+          sizes="(min-width: 640px) 160px, 88px"
+          class="w-22 shrink-0 rounded-full sm:w-40"
+        />
+        <div>
+          <h3 class="text-xl">{founder.name}</h3>
+          <p class="font-semibold text-copper">{founder.role}</p>
+          <p class="mt-1.5 text-ink-soft">{short ? founder.shortBio : founder.bio}</p>
+          <a href={founder.link.href} target="_blank" rel="noopener" class="link inline-block py-2.5">
+            {founder.link.label}
+          </a>
+        </div>
+      </li>
+    ))
+  }
+</ul>

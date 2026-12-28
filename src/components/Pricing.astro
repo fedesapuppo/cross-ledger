@@ -1,0 +1,41 @@
+---
+import { salaryRanges } from '../data/site';
+---
+
+<section id="pricing" class="section border-y border-rule bg-white">
+  <div class="wrap reveal">
+    <h2 class="h-section text-brown">Two costs, kept apart</h2>
+    <div class="mt-6 grid gap-5 md:grid-cols-2 md:gap-8">
+      <div class="rounded-lg border border-rule bg-cream p-5 md:p-8">
+        <h3 class="text-xl">What you pay your hire</h3>
+        <dl class="mt-3">
+          {
+            Object.entries(salaryRanges).map(([schedule, range]) => (
+              <div class="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-rule py-2.5">
+                <dt>{schedule}</dt>
+                <dd class="text-lg font-bold tabular-nums text-brown">{range}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="mt-3 text-ink-soft">
+          Typical ranges, depending on seniority and stack complexity. You pay them directly.
+        </p>
+      </div>
+
+      <div class="on-dark rounded-lg p-5 md:p-8">
+        <h3 class="text-xl">What you pay Cross Ledger</h3>
+        <p class="mt-3 font-display text-[1.6rem] font-semibold md:text-3xl">
+          <span class="double-rule">A one-time placement fee</span>
+        </p>
+        <p class="mt-4 text-cream/85">
+          It scales with the role's annual salary and is well below the typical recruiter rate of
+          15-25%. We quote it on the discovery call, and it is due when a hire is confirmed. No monthly
+          markup.
+        </p>
+        <p class="mt-3 text-cream/85">
+          Accounting firms placing multiple bookkeepers qualify for volume discounts.
+        </p>
+      </div>
+    </div>  </div>
+</section>

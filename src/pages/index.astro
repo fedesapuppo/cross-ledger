@@ -1,0 +1,77 @@
+---
+import Audience from '../components/Audience.astro';
+import Confidentiality from '../components/Confidentiality.astro';
+import FaqList from '../components/FaqList.astro';
+import FounderList from '../components/FounderList.astro';
+import Hero from '../components/Hero.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import Pricing from '../components/Pricing.astro';
+import RoleBrief from '../components/RoleBrief.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import VettingDemo from '../components/VettingDemo.astro';
+import { homeFaqs } from '../data/faqs';
+import { founders } from '../data/founders';
+import { site } from '../data/site';
+import Base from '../layouts/Base.astro';
+
+const description =
+  'Cross Ledger places vetted, English-speaking bookkeepers and staff accountants from Latin America with US accounting firms and small businesses. You hire directly. One-time placement fee.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${site.url}/#organization`,
+  name: site.name,
+  legalName: site.legalName,
+  url: `${site.url}/`,
+  logo: `${site.url}/logo.webp`,
+  image: `${site.url}/og-image.png`,
+  description,
+  email: site.email,
+  address: { '@type': 'PostalAddress', addressRegion: 'WY', addressCountry: 'US' },
+  areaServed: { '@type': 'Country', name: 'United States' },
+  founder: founders.map((founder) => ({
+    '@type': 'Person',
+    name: founder.name,
+    jobTitle: founder.role,
+    url: founder.link.href,
+  })),
+  sameAs: [site.instagram],
+};
+---
+
+<Base
+  title="Cross Ledger | Vetted Bookkeepers and Staff Accountants for US Accounting Firms"
+  description={description}
+  path="/"
+  jsonLd={jsonLd}
+  bookingBar
+>
+  <Hero />
+  <TrustStrip />
+  <Audience />
+  <HowItWorks />
+  <VettingDemo />
+
+  <section class="section">
+    <div class="wrap reveal">
+      <h2 class="h-section mb-6 text-brown">The people you'll deal with</h2>
+      <FounderList short />
+      <div class="mt-6"><Confidentiality /></div>
+    </div>
+  </section>
+
+  <Pricing />
+
+  <section class="section">
+    <div class="wrap reveal grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
+      <div>
+        <h2 class="h-section text-brown">Common questions</h2>
+        <p class="mt-3"><a href="/faq.html" class="link">Read all questions</a></p>
+      </div>
+      <FaqList faqs={homeFaqs} />
+    </div>
+  </section>
+
+  <RoleBrief />
+</Base>

@@ -1,0 +1,50 @@
+---
+import BookButton from './BookButton.astro';
+---
+
+<div class="booking-bar border-t border-rule bg-cream p-3 md:hidden" data-booking-bar>
+  <BookButton class="w-full" />
+</div>
+
+<style>
+  /* Keeps a focused element from landing under the bar. */
+  @media (max-width: 767px) {
+    :global(html) {
+      scroll-padding-bottom: 6rem;
+    }
+  }
+
+  .booking-bar {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 30;
+    visibility: hidden;
+    transform: translateY(100%);
+    transition:
+      transform 0.25s ease,
+      visibility 0.25s;
+  }
+
+  .booking-bar.is-shown {
+    visibility: visible;
+    transform: none;
+  }
+</style>
+
+<script>
+  // The bar shows between the page intro and the closing call to action, so it never repeats
+  // a booking button that is already on screen and never covers the footer.
+  const bar = document.querySelector('[data-booking-bar]')!;
+  const visible = new Set<Element>();
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
+    }
+    bar.classList.toggle('is-shown', visible.size === 0);
+  });
+  document
+    .querySelectorAll('[data-intro], [data-closing], [data-footer]')
+    .forEach((element) => observer.observe(element));
+</script>

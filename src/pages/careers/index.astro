@@ -1,0 +1,86 @@
+---
+import PageIntro from '../../components/PageIntro.astro';
+import { site } from '../../data/site';
+import Base from '../../layouts/Base.astro';
+
+const steps = [
+  {
+    title: 'Take the screening test',
+    detail: 'It is open to everyone: 10 questions, about 10 minutes. It is the only way to apply.',
+  },
+  {
+    title: 'Interview and English check',
+    detail: 'A structured interview and a live conversation in English.',
+  },
+  {
+    title: 'One-hour assessment, by invitation',
+    detail:
+      'A proctored test of QuickBooks skills and accounting work. We send the link to candidates who clear the interview and the English check.',
+  },
+];
+---
+
+<Base
+  title="Careers for Bookkeepers and Staff Accountants | Cross Ledger"
+  description="Bookkeepers and staff accountants based in Latin America: apply to work with US accounting firms and small businesses. Start with a 10-minute screening test."
+  path="/careers/"
+>
+  <PageIntro title="Work with US firms from Latin America">
+    <p>
+      We place bookkeepers and staff accountants based in Latin America with US accounting firms and
+      small businesses. If you are hired, you work directly for the client.
+    </p>
+    <a
+      href={site.assessmentUrl}
+      target="_blank"
+      rel="noopener"
+      class="btn btn-primary mt-6 w-full sm:w-auto"
+    >
+      Start the screening test
+    </a>
+  </PageIntro>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="h-section text-brown">How to apply</h2>
+      <ol class="mt-6 grid gap-6 md:grid-cols-3 md:gap-10">
+        {
+          steps.map((step, index) => (
+            <li class="border-t-2 border-copper pt-3">
+              <h3 class="text-lg">
+                {index + 1}. {step.title}
+              </h3>
+              <p class="mt-1 text-ink-soft">{step.detail}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section lang="es" class="section border-t border-rule bg-white">
+    <div class="wrap">
+      <h2 class="h-section text-brown">¿Querés prepararte antes?</h2>
+      <div class="mt-6 grid gap-5 md:grid-cols-2 md:gap-8">
+        <div class="rounded-lg border border-rule bg-cream p-5 md:p-7">
+          <h3 class="text-xl">¿Todavía no manejas QuickBooks?</h3>
+          <a
+            href="https://bookkeeperz.co/?utm_source=crossledger"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-outline mt-4">Apréndelo con Bookkeeperz</a
+          >
+        </div>
+        <div class="rounded-lg border border-rule bg-cream p-5 md:p-7">
+          <h3 class="text-xl">¿Necesitás mejorar tu inglés o practicar conversación?</h3>
+          <a
+            href="https://checkinenglish.com.ar/?utm_source=crossledger"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-outline mt-4">Practicá con Check-in</a
+          >
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
