@@ -1,0 +1,23 @@
+---
+import PageIntro from '../components/PageIntro.astro';
+import { site, type PagePath } from '../data/site';
+import Base from './Base.astro';
+
+interface Props {
+  heading: string;
+  description: string;
+  path: PagePath;
+}
+
+const { heading, description, path } = Astro.props;
+---
+
+<Base title={`${heading} | ${site.name}`} description={description} path={path}>
+  <PageIntro title={heading}>
+    <p>Last updated: May 2026</p>
+  </PageIntro>
+  <div class="wrap prose-legal !max-w-3xl pb-14 pt-3 md:pb-20">
+    <slot />
+    <p class="text-sm text-ink-soft">{site.legalName}, Wyoming, USA</p>
+  </div>
+</Base>

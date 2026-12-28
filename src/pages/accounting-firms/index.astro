@@ -1,0 +1,80 @@
+---
+import ClosingCta from '../../components/ClosingCta.astro';
+import Confidentiality from '../../components/Confidentiality.astro';
+import HowItWorks from '../../components/HowItWorks.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Pricing from '../../components/Pricing.astro';
+import ProblemList from '../../components/ProblemList.astro';
+import BookButton from '../../components/BookButton.astro';
+import { firmProblems } from '../../data/audiences';
+import { tools } from '../../data/site';
+import Base from '../../layouts/Base.astro';
+---
+
+<Base
+  title="Bookkeepers and Staff Accountants for US Accounting Firms | Cross Ledger"
+  description="For US CPA, accounting, and bookkeeping firms: hire vetted, English-speaking bookkeepers and staff accountants from Latin America directly. One-time fee, volume discounts, 6-month guarantee."
+  path="/accounting-firms/"
+  bookingBar
+>
+  <PageIntro title="Add a bookkeeper or staff accountant to your firm">
+    <p>
+      For US CPA, accounting, and bookkeeping firms. We find and test English-speaking professionals in
+      Latin America. They join your firm directly and work during your hours.
+    </p>
+    <BookButton class="mt-6 w-full sm:w-auto" />
+  </PageIntro>
+
+  <section class="section">
+    <div class="wrap reveal">
+      <h2 class="h-section mb-7 text-brown">What changes for your firm</h2>
+      <ProblemList items={firmProblems} />
+    </div>
+  </section>
+
+  <section class="section border-t border-rule bg-cream-dark">
+    <div class="wrap reveal grid gap-9 md:grid-cols-2 md:gap-14">
+      <div>
+        <h2 class="h-section text-brown">Work we test for</h2>
+        <ul class="mt-4 list-disc space-y-1.5 pl-5">
+          <li>Bank reconciliations with intentional discrepancies</li>
+          <li>Monthly close with accruals and adjustments</li>
+          <li>Year-end prep, with the file ready for a CPA</li>
+          <li>Finding errors in a P&L and explaining them</li>
+          <li>US tax preparation basics</li>
+        </ul>
+        <p class="mt-4"><a href="/vetting.html" class="link">See the full vetting process</a></p>
+      </div>
+      <div>
+        <h2 class="h-section text-brown">Tools we match</h2>
+        <p class="mt-4 text-lg">{tools.join(', ')}.</p>
+        <p class="mt-3 text-ink-soft">We match candidates to your specific stack and test them on it.</p>
+        <p class="mt-3 text-sm text-ink-soft">
+          Cross Ledger is not affiliated with these vendors.
+          <a href="/disclaimer.html" class="link">See disclaimer</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <HowItWorks />
+
+  <section class="section">
+    <div class="wrap reveal grid gap-8">
+      <div class="max-w-2xl">
+        <h2 class="h-section text-brown">You hire and supervise</h2>
+        <p class="mt-3 text-lg text-ink-soft">
+          Cross Ledger places people. We do not run a managed service, handle payroll, or supervise the
+          work. The person you hire reports to you.
+        </p>
+      </div>
+      <Confidentiality />
+    </div>
+  </section>
+
+  <Pricing />
+
+  <ClosingCta title="Plan your next hire">
+    Typical timing is 4-6 weeks from the discovery call to a confirmed start date.
+  </ClosingCta>
+</Base>

@@ -1,0 +1,18 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+  label?: string;
+  class?: string;
+}
+
+const { label = site.bookingLabel, class: className } = Astro.props;
+---
+
+<a
+  href={site.bookingUrl}
+  target="_blank"
+  rel="noopener"
+  data-booking
+  class:list={['btn btn-primary', className]}>{label}</a
+>

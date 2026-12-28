@@ -1,0 +1,27 @@
+---
+import { site } from '../data/site';
+import Legal from '../layouts/Legal.astro';
+---
+
+<Legal
+  heading="Disclaimer & Trademark Notice"
+  description="Cross Ledger is an independent placement agency. It is not affiliated with Intuit or other software vendors, and it does not provide bookkeeping or accounting services directly."
+  path="/disclaimer.html"
+>
+  <h2>1. Independence &amp; No Affiliation</h2>
+  <p>Cross Ledger LLC ("Cross Ledger") is an independent bookkeeper and staff accountant placement agency. Cross Ledger is <strong>not affiliated with, sponsored by, endorsed by, certified by, or in any partnership, joint venture, or other commercial relationship with Intuit Inc.</strong>, the maker of QuickBooks&reg;, or with any other software vendor referenced on this website, including but not limited to Xero, NetSuite, Stripe, Shopify, Gusto, Bill.com, and Slack.</p>
+  <p>References to these products and companies are made solely to describe the software environments in which the bookkeepers we place have experience, and on which we assess candidates. Such references do not imply any approval, review, or endorsement of Cross Ledger, its services, or its assessments by the trademark owners.</p>
+
+  <h2>2. Trademark Attribution</h2>
+  <p>Intuit&reg; and QuickBooks&reg; are registered trademarks of Intuit Inc., registered in the United States and other countries. All other product names, logos, brands, and trademarks referenced on this website, including Xero, NetSuite, Stripe, Shopify, Gusto, Bill.com, and Slack, are the property of their respective owners.</p>
+  <p>All such trademarks are used on this website only for nominative and referential purposes (that is, to identify and describe the third-party tools we work with) in a manner consistent with nominative and referential fair use under United States trademark law and Article 14(1)(c) of the EU Trade Mark Regulation. No Cross Ledger affiliation with, or endorsement by, any trademark owner is claimed or should be inferred.</p>
+
+  <h2>3. Assessment Tools</h2>
+  <p>Our QuickBooks&reg; skills assessment, including any tool made available at assessment.crossledger.net, is an independent evaluation built and operated solely by Cross Ledger. It is not created, reviewed, licensed, certified, or endorsed by Intuit Inc. Completing or scoring well on a Cross Ledger assessment does not confer any Intuit credential or certification, including the QuickBooks&reg; ProAdvisor&reg; certification, which is administered exclusively by Intuit.</p>
+
+  <h2>4. No Professional Advice</h2>
+  <p>The content of this website is provided for general informational purposes only and does not constitute legal, tax, accounting, or other professional advice. Cross Ledger does not provide bookkeeping or accounting services directly; it places independent candidates whom you engage and supervise directly.</p>
+
+  <h2>5. Contact</h2>
+  <p>If you believe any trademark is used incorrectly on this website, or you have questions about this notice, contact us at <a href={`mailto:${site.email}`} class="link">{site.email}</a> and we will promptly review the matter.</p>
+</Legal>

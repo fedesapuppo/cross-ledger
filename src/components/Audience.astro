@@ -1,0 +1,23 @@
+---
+import { firmProblems, smallBusinessProblems } from '../data/audiences';
+import ProblemList from './ProblemList.astro';
+import Tabs from './Tabs.astro';
+
+const tabs = [
+  { id: 'accounting-firm', label: 'Accounting firm' },
+  { id: 'small-business', label: 'Small business' },
+];
+---
+
+<section class="section">
+  <div class="wrap reveal">
+    <h2 class="h-section mb-5 text-brown">Who are you hiring for?</h2>
+    <Tabs label="Type of organization" tabs={tabs}>
+      <Fragment slot="accounting-firm">
+        <ProblemList items={firmProblems} />
+        <p class="mt-5 max-md:hidden"><a href="/accounting-firms/" class="link">How it works for accounting firms</a></p>
+      </Fragment>
+      <ProblemList slot="small-business" items={smallBusinessProblems} />
+    </Tabs>
+  </div>
+</section>

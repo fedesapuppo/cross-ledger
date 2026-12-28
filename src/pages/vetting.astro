@@ -1,0 +1,111 @@
+---
+import ClosingCta from '../components/ClosingCta.astro';
+import PageIntro from '../components/PageIntro.astro';
+import VettingDemo from '../components/VettingDemo.astro';
+import { simulations } from '../data/simulations';
+import Base from '../layouts/Base.astro';
+
+const steps = [
+  {
+    title: 'Scorecard call',
+    detail:
+      "We start with a 30-minute call with you. We go through your tools (QuickBooks? Xero? Shopify? Stripe?), your volume, your hours, and what's gone wrong with past bookkeepers. From that, we build a candidate scorecard: a checklist of exactly what your hire needs to be able to do on day one.",
+  },
+  {
+    title: 'Sourcing',
+    detail:
+      "We reach out to bookkeepers in Argentina, Mexico, and Colombia who match your scorecard. We're looking at real experience with the tools you use, not keyword matches on a resume.",
+  },
+  {
+    title: 'Structured interviews',
+    detail:
+      'Every candidate goes through a structured interview with the same questions and the same scoring rubric. We assess accounting knowledge, communication, and professionalism.',
+  },
+  {
+    title: 'English fluency check',
+    detail:
+      'We assess spoken and written English in a live conversation, not a standardized test. Can they explain a reconciliation discrepancy over Slack? Can they get on a call with your CPA and hold their own?',
+  },
+  {
+    title: 'Practical simulations',
+    detail:
+      'Every finalist completes hands-on simulations in the tools you actually use. The exercises are listed below.',
+  },
+  {
+    title: 'Candidate intro video',
+    detail:
+      'Every candidate we present to you comes with a short video introduction. They introduce themselves in English, walk through their experience, and explain a basic accounting concept on camera. You can rule someone out in two minutes instead of two interviews.',
+  },
+];
+---
+
+<Base
+  title="How We Vet Bookkeepers and Staff Accountants | Cross Ledger"
+  description="How Cross Ledger vets bookkeepers and staff accountants for US accounting firms: structured interviews, a live English check, practical accounting simulations, and a video introduction."
+  path="/vetting.html"
+  bookingBar
+>
+  <PageIntro title="How we vet bookkeepers and staff accountants">
+    <p>
+      We run practical accounting simulations, not just resume screens. Here is every step between
+      your discovery call and a candidate you'd trust with your books.
+    </p>
+  </PageIntro>
+
+  <section class="section">
+    <ol class="wrap grid gap-x-14 gap-y-8 md:grid-cols-2">
+      {
+        steps.map((step, index) => (
+          <li class="reveal flex gap-4">
+            <span
+              class="grid size-10 shrink-0 place-items-center rounded-full bg-brown font-bold text-cream"
+              aria-hidden="true"
+            >
+              {index + 1}
+            </span>
+            <div>
+              <h2 class="text-2xl text-brown">{step.title}</h2>
+              <p class="mt-2 text-ink-soft">{step.detail}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <VettingDemo />
+
+  <section class="section bg-white">
+    <div class="wrap grid gap-9 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+      <div>
+        <h2 class="h-section text-brown">What the simulations cover</h2>
+        <div class="mt-6 border-l-4 border-copper bg-cream-dark p-5">
+          <h3 class="text-lg">Our own one-hour assessment</h3>
+          <p class="mt-2">
+            A proctored test of real QuickBooks skills and real accounting work. It also covers US tax
+            preparation basics. It is hard on purpose, and it is by invitation: only candidates who
+            clear the interview and the English check take it.
+          </p>
+          <p class="mt-3 text-sm text-ink-soft">
+            An independent assessment by Cross Ledger. Not affiliated with, endorsed by, or partnered
+            with Intuit. <a href="/disclaimer.html" class="link">See disclaimer</a>.
+          </p>
+        </div>
+      </div>
+      <dl class="grid gap-x-10 sm:grid-cols-2">
+        {
+          Object.values(simulations).map((simulation) => (
+            <div class="border-t border-rule py-4">
+              <dt class="font-bold">{simulation.title}</dt>
+              <dd class="mt-1 text-ink-soft">{simulation.detail}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <ClosingCta title="See how it works for your role">
+    Book a discovery call and we'll walk you through the vetting process for the role you need.
+  </ClosingCta>
+</Base>

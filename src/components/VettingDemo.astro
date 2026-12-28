@@ -1,0 +1,217 @@
+---
+import Tabs from './Tabs.astro';
+import WideOpen from './WideOpen.astro';
+
+const tabs = [
+  { id: 'demo-english', label: 'English check' },
+  { id: 'demo-reconciliation', label: 'Bank reconciliation' },
+  { id: 'demo-close', label: 'Monthly close' },
+  { id: 'demo-video', label: 'Candidate intro video' },
+];
+
+const booksItems = [
+  ['Balance per books', '12,745.00'],
+  ['Bank fee, not recorded', '(25.00)'],
+  ['Check 1039, recorded as 457.00, cleared at 547.00', '(90.00)'],
+];
+
+const bankItems = [
+  ['Balance per bank statement', '12,480.00'],
+  ['Deposit in transit', '600.00'],
+  ['Outstanding check 1042', '(450.00)'],
+];
+
+const closeEntries = [
+  ['Prepaid rent', '6,000.00', ''],
+  ['Rent expense', '', '6,000.00'],
+  ['Contractor expense', '1,800.00', ''],
+  ['Accrued liabilities', '', '1,800.00'],
+];
+
+const profile = {
+  Role: 'Staff accountant, full-time',
+  Tools: 'QuickBooks Online, Xero, Stripe, Excel',
+  English: 'Passed. Explains discrepancies clearly on a call',
+  Simulations: 'Bank reconciliation, monthly close, P&L issue identification',
+  Video: 'Two-minute introduction in English',
+};
+---
+
+<section id="vetting-demo" class="on-dark section">
+  <div class="wrap reveal">
+    <h2 class="h-section">Try the work our candidates do</h2>
+    <p class="mt-3 max-w-2xl text-lg text-cream/85">
+      Sample exercises that show the kind of task we use. This is not the real test.
+    </p>
+
+    <div class="mt-7 grid items-start gap-8 lg:grid-cols-[1.6fr_1fr]">
+      <Tabs label="Sample exercises" tabs={tabs}>
+        <div slot="demo-english" class="sheet">
+          <span class="sample-tag">Sample exercise</span>
+          <h3 class="mt-3 text-xl">A client asks: "Why doesn't my bank balance match my books?"</h3>
+          <p class="mt-2">
+            Answer out loud, as you would on a live call. Then write the same answer as a Slack message.
+          </p>
+          <details class="answer">
+            <summary>What a good answer has</summary>
+            <ul class="mt-2 list-disc space-y-1 pl-5">
+              <li>A clear explanation in plain English, without jargon.</li>
+              <li>A specific question back, such as which checks have not cleared.</li>
+              <li>Someone who could hold their own on a call with a CPA.</li>
+            </ul>
+          </details>
+        </div>
+
+        <div slot="demo-reconciliation" class="sheet">
+          <span class="sample-tag">Sample exercise</span>
+          <h3 class="mt-3 text-xl">The books say $12,745.00. The bank says $12,480.00.</h3>
+          <p class="mt-2">
+            Find what explains the $265.00 difference. One deposit has not reached the bank, one check
+            has not cleared, and two items in the books are wrong.
+          </p>
+          <details class="answer">
+            <summary>Show the reconciliation</summary>
+            <div class="mt-3 grid gap-5 sm:grid-cols-2">
+              {
+                [booksItems, bankItems].map((items, index) => (
+                  <table class="ledger">
+                    <caption class="sr-only">{index === 0 ? 'Books side' : 'Bank side'}</caption>
+                    <tbody>
+                      {items.map(([label, amount]) => (
+                        <tr>
+                          <th scope="row">{label}</th>
+                          <td>{amount}</td>
+                        </tr>
+                      ))}
+                      <tr class="total">
+                        <th scope="row">Adjusted balance</th>
+                        <td>
+                          <span class="double-rule">12,630.00</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                ))
+              }
+            </div>
+          </details>
+        </div>
+
+        <div slot="demo-close" class="sheet">
+          <span class="sample-tag">Sample exercise</span>
+          <h3 class="mt-3 text-xl">Close October. Two items need an adjusting entry.</h3>
+          <ul class="mt-2 list-disc space-y-1 pl-5">
+            <li>$9,000 of rent for October to December was paid on October 1 and expensed in full.</li>
+            <li>A contractor did $1,800 of work in October. The invoice arrived on November 4.</li>
+          </ul>
+          <details class="answer">
+            <summary>Show the entries</summary>
+            <table class="ledger mt-3">
+              <thead>
+                <tr>
+                  <th scope="col">Account</th>
+                  <th scope="col">Debit</th>
+                  <th scope="col">Credit</th>
+                </tr>
+              </thead>
+              <tbody>
+                {
+                  closeEntries.map(([account, debit, credit]) => (
+                    <tr>
+                      <th scope="row" class:list={{ 'pl-5': credit }}>{account}</th>
+                      <td>{debit}</td>
+                      <td>{credit}</td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </details>
+        </div>
+
+        <div slot="demo-video" class="sheet">
+          <span class="sample-tag">Sample outline</span>
+          <h3 class="mt-3 text-xl">What a candidate covers on camera</h3>
+          <ol class="mt-2 list-decimal space-y-1 pl-5">
+            <li>They introduce themselves in English.</li>
+            <li>They walk through their experience and the tools they use.</li>
+            <li>They explain a basic accounting concept, such as accrual versus cash.</li>
+          </ol>
+          <p class="mt-4">
+            You watch it before you agree to an interview. You can rule someone out in two minutes
+            instead of two interviews.
+          </p>
+        </div>
+      </Tabs>
+
+      <WideOpen label="See a sample candidate profile">
+      <aside class="sheet" aria-labelledby="sample-profile">
+        <span class="sample-tag">Sample, not a real person</span>
+        <h3 id="sample-profile" class="mt-3 text-xl">Sample candidate profile</h3>
+        <dl class="mt-2">
+          {
+            Object.entries(profile).map(([term, value]) => (
+              <div class="border-b border-rule py-2 last:border-0">
+                <dt class="text-sm text-ink-soft">{term}</dt>
+                <dd class="font-semibold">{value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </aside>
+      </WideOpen>
+    </div>
+  </div>
+</section>
+
+<style>
+  .answer {
+    margin-top: 1rem;
+  }
+
+  .answer summary {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    font-weight: 700;
+    color: var(--color-copper);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .ledger {
+    width: 100%;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ledger th,
+  .ledger td {
+    border-bottom: 1px solid var(--color-rule);
+    padding-block: 0.45rem;
+    vertical-align: bottom;
+  }
+
+  .ledger th {
+    padding-right: 0.75rem;
+    text-align: left;
+    font-weight: 400;
+  }
+
+  .ledger td,
+  .ledger thead th:not(:first-child) {
+    padding-right: 0;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .ledger thead th,
+  .ledger .total th,
+  .ledger .total td {
+    font-weight: 700;
+  }
+
+  .ledger .total th,
+  .ledger .total td {
+    border-bottom: 0;
+  }
+</style>

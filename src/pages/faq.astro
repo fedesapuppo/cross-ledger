@@ -1,0 +1,40 @@
+---
+import ClosingCta from '../components/ClosingCta.astro';
+import FaqList from '../components/FaqList.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { faqs } from '../data/faqs';
+import Base from '../layouts/Base.astro';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+  })),
+};
+---
+
+<Base
+  title="FAQ: Hiring Bookkeepers and Staff Accountants | Cross Ledger"
+  description="Cost, timeline, guarantee, tools, and payment: answers for US accounting firms and small businesses hiring bookkeepers and staff accountants through Cross Ledger."
+  path="/faq.html"
+  jsonLd={jsonLd}
+  bookingBar
+>
+  <PageIntro title="Frequently asked questions">
+    <p>What to know about hiring through Cross Ledger.</p>
+  </PageIntro>
+
+  <section class="section">
+    <div class="wrap !max-w-4xl">
+      <h2 class="sr-only">Questions and answers</h2>
+      <FaqList faqs={faqs} />
+    </div>
+  </section>
+
+  <ClosingCta title="Still have questions?">
+    Book a discovery call. We'll answer them and walk you through how the process works for you.
+  </ClosingCta>
+</Base>

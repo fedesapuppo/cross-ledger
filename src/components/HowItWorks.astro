@@ -1,0 +1,96 @@
+---
+const steps = [
+  {
+    title: 'Tell us what you need',
+    detail: 'A 30-minute call about your tools, hours, and books. It becomes the candidate scorecard.',
+  },
+  {
+    title: 'We source and screen',
+    detail: 'Structured interviews, an English check, and a practical simulation in QuickBooks.',
+  },
+  {
+    title: 'You watch the intro videos',
+    detail: 'Each candidate explains their experience and a basic accounting concept on camera.',
+  },
+  {
+    title: 'You interview the ones you like',
+    detail: 'We schedule, you interview, you decide.',
+  },
+  {
+    title: 'You hire directly',
+    detail: 'We charge the one-time placement fee. You own the hire.',
+  },
+];
+---
+
+<section id="how-it-works" class="section border-y border-rule bg-white">
+  <div class="wrap reveal">
+    <h2 class="h-section text-brown">From first call to first day</h2>
+    <p class="mt-2 text-ink-soft">
+      Typical timing. It depends on the role and your availability for interviews.
+    </p>
+    <dl class="mt-4 grid max-w-2xl grid-cols-2 gap-4">
+      <div>
+        <dt class="text-ink-soft">Call to first candidate interviews</dt>
+        <dd class="font-display text-3xl font-semibold text-copper">3-4 weeks</dd>
+      </div>
+      <div>
+        <dt class="text-ink-soft">Call to a confirmed start date</dt>
+        <dd class="font-display text-3xl font-semibold text-copper">4-6 weeks</dd>
+      </div>
+    </dl>
+
+    <ol class="mt-6 grid gap-4 lg:grid-cols-5 lg:gap-6">
+      {
+        steps.map((step, index) => (
+          <li class="step relative pl-14 lg:pl-0 lg:pt-14">
+            <span class="number" aria-hidden="true">
+              {index + 1}
+            </span>
+            <h3 class="text-lg">{step.title}</h3>
+            <p class="mt-1 text-ink-soft">{step.detail}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .number {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1;
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-brown);
+    color: var(--color-cream);
+    font-weight: 700;
+  }
+
+  /* The line joins the numbers: down the side on phones, across the top on wide screens. */
+  .step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 1.2rem;
+    top: 0;
+    bottom: -1.25rem;
+    width: 2px;
+    background: var(--color-rule);
+  }
+
+  @media (min-width: 1024px) {
+    .step:not(:last-child)::before {
+      left: 0;
+      right: -1.5rem;
+      top: 1.2rem;
+      bottom: auto;
+      width: auto;
+      height: 2px;
+    }
+  }
+</style>

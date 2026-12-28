@@ -1,0 +1,175 @@
+---
+/**
+ * Closing call to action: book a call, or describe the role and send it by email.
+ * The form only prepares an email in the visitor's own mail app. Nothing is stored or sent from here.
+ */
+import { salaryRanges, site, tools } from '../data/site';
+import BookButton from './BookButton.astro';
+import WideOpen from './WideOpen.astro';
+
+const choices = [
+  { name: 'Organization', options: ['Accounting firm', 'Small business'] },
+  { name: 'Role', options: ['Bookkeeper', 'Staff accountant'] },
+  { name: 'Schedule', options: Object.keys(salaryRanges) },
+];
+---
+
+<section class="on-dark section" data-closing>
+  <div class="wrap grid gap-9 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
+    <div>
+      <h2 class="h-section">Tell us about the role</h2>
+      <p class="mt-3 text-lg text-cream/85">
+        Book a free 30-minute call and tell us what you need. We'll tell you exactly what we can do.
+      </p>
+      <BookButton class="mt-6 w-full sm:w-auto" />
+      <p class="mt-4 text-cream/85">
+        Prefer email? Fill in the brief, or write to
+        <a href={`mailto:${site.email}`} class="link inline-block">{site.email}</a>.
+      </p>
+    </div>
+
+    <WideOpen label="Prepare a role brief by email">
+    <form
+      class="sheet"
+      action={`mailto:${site.email}?subject=Hiring%20brief`}
+      method="post"
+      enctype="text/plain"
+      data-brief
+      data-email={site.email}
+      data-salaries={JSON.stringify(salaryRanges)}
+    >
+      <div class="grid gap-4 sm:grid-cols-3">
+        {
+          choices.map((choice) => (
+            <fieldset>
+              <legend class="font-bold">{choice.name}</legend>
+              {choice.options.map((option, index) => (
+                <label class="flex min-h-11 cursor-pointer items-center gap-2.5">
+                  <input
+                    type="radio"
+                    name={choice.name}
+                    value={option}
+                    checked={index === 0}
+                    class="size-5 accent-copper"
+                  />
+                  {option}
+                </label>
+              ))}
+            </fieldset>
+          ))
+        }
+      </div>
+
+      <fieldset class="mt-3">
+        <legend class="font-bold">Tools you use</legend>
+        <div class="mt-2 flex flex-wrap gap-2">
+          {
+            tools.map((tool) => (
+              <label class="chip">
+                <input type="checkbox" name="Tools" value={tool} class="sr-only" />
+                {tool}
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+
+      <dl class="mt-5 border-t border-rule pt-4" aria-live="polite" data-summary hidden>
+        <dt class="text-sm text-ink-soft">Relevant tests</dt>
+        <dd class="font-semibold" data-tests></dd>
+        <dt class="mt-2 text-sm text-ink-soft">Typical pay for this schedule, paid to the person you hire</dt>
+        <dd class="font-semibold tabular-nums" data-salary></dd>
+      </dl>
+
+      <button type="submit" class="btn btn-outline mt-5 w-full sm:w-auto">
+        Email us this brief
+      </button>
+      <p class="mt-2 text-sm text-ink-soft">
+        Opens a draft in your email app. This site does not store your answers.
+      </p>
+    </form>
+    </WideOpen>
+  </div>
+</section>
+
+<style>
+  .chip {
+    display: inline-flex;
+    min-height: 2.75rem;
+    cursor: pointer;
+    align-items: center;
+    border: 1px solid var(--color-brown);
+    border-radius: 0.5rem;
+    padding-inline: 0.8rem;
+    font-size: 0.95rem;
+  }
+
+  .chip:has(:checked) {
+    background: var(--color-brown);
+    color: var(--color-cream);
+  }
+
+  .chip:has(:focus-visible) {
+    outline: 3px solid var(--color-copper);
+    outline-offset: 2px;
+  }
+</style>
+
+<script>
+  import { simulations } from '../data/simulations';
+
+  const form = document.querySelector<HTMLFormElement>('[data-brief]')!;
+  const salaries: Record<string, string> = JSON.parse(form.dataset.salaries!);
+  const summary = form.querySelector<HTMLElement>('[data-summary]')!;
+
+  const readBrief = () => {
+    const data = new FormData(form);
+    const role = String(data.get('Role'));
+    const schedule = String(data.get('Schedule'));
+    const tools = data.getAll('Tools').map(String);
+
+    const tests =
+      role === 'Bookkeeper'
+        ? [simulations.bankRec, simulations.close]
+        : [simulations.close, simulations.profitAndLoss, simulations.yearEnd];
+    if (tools.includes('Shopify') || tools.includes('Stripe')) tests.push(simulations.ecommerce);
+    if (tools.includes('Slack')) tests.push(simulations.slack);
+
+    return {
+      organization: String(data.get('Organization')),
+      role,
+      schedule,
+      tools,
+      tests: ['English fluency check', ...tests.map((test) => test.title)].join(', '),
+      salary: salaries[schedule],
+    };
+  };
+
+  const render = () => {
+    const brief = readBrief();
+    summary.querySelector('[data-tests]')!.textContent = brief.tests;
+    summary.querySelector('[data-salary]')!.textContent = brief.salary;
+  };
+
+  form.addEventListener('change', render);
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const brief = readBrief();
+    const body = [
+      'Hi Cross Ledger,',
+      '',
+      "We'd like to talk about a hire.",
+      '',
+      `Organization: ${brief.organization}`,
+      `Role: ${brief.role}`,
+      `Schedule: ${brief.schedule}`,
+      `Tools: ${brief.tools.join(', ') || 'Not specified'}`,
+      `Relevant tests: ${brief.tests}`,
+    ].join('\n');
+    const subject = `Hiring brief: ${brief.role}, ${brief.schedule.toLowerCase()}`;
+    location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+
+  summary.hidden = false;
+  render();
+</script>

@@ -1,0 +1,133 @@
+---
+/**
+ * Accessible tabs. Pass one named slot per tab id. Without JavaScript every panel stays
+ * visible, one under the other. A link to a panel id opens that tab.
+ */
+interface Props {
+  label: string;
+  tabs: { id: string; label: string }[];
+}
+
+const { label, tabs } = Astro.props;
+const panels = await Promise.all(tabs.map((tab) => Astro.slots.render(tab.id)));
+---
+
+<div data-tabs>
+  <div role="tablist" aria-label={label} class="tablist">
+    {
+      tabs.map((tab, index) => (
+        <button
+          type="button"
+          role="tab"
+          id={`${tab.id}-tab`}
+          aria-controls={tab.id}
+          aria-selected={index === 0 ? 'true' : 'false'}
+          tabindex={index === 0 ? 0 : -1}
+          class="tab"
+        >
+          {tab.label}
+        </button>
+      ))
+    }
+  </div>
+  {
+    tabs.map((tab, index) => (
+      <div
+        role="tabpanel"
+        id={tab.id}
+        aria-labelledby={`${tab.id}-tab`}
+        tabindex="0"
+        class:list={['panel', { 'is-active': index === 0 }]}
+        set:html={panels[index]}
+      />
+    ))
+  }
+</div>
+
+<style>
+  .tablist {
+    display: none;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  :global(.js) .tablist {
+    display: flex;
+  }
+
+  .tab {
+    min-height: 2.75rem;
+    cursor: pointer;
+    border: 1px solid currentColor;
+    border-radius: 0.5rem;
+    padding: 0.45rem 1rem;
+    font-weight: 700;
+  }
+
+  .tab[aria-selected='true'] {
+    border-color: var(--color-brown);
+    background: var(--color-brown);
+    color: var(--color-cream);
+  }
+
+  :global(.on-dark) .tab[aria-selected='true'] {
+    border-color: var(--color-copper-light);
+    background: var(--color-copper-light);
+    color: var(--color-brown-ink);
+  }
+
+  .panel {
+    margin-top: 1.5rem;
+    scroll-margin-top: 10rem;
+  }
+
+  :global(.js) .panel:not(.is-active) {
+    display: none;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+
+    const select = (selected: HTMLButtonElement) => {
+      for (const tab of tabs) {
+        const active = tab === selected;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        document.getElementById(tab.getAttribute('aria-controls')!)!.classList.toggle('is-active', active);
+      }
+    };
+
+    const selectFromHash = () => {
+      const tab = tabs.find((tab) => `#${tab.getAttribute('aria-controls')}` === location.hash);
+      if (!tab) return;
+      select(tab);
+      root.scrollIntoView();
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', (event) => {
+        const target = {
+          ArrowRight: tabs[(index + 1) % tabs.length],
+          ArrowLeft: tabs[(index - 1 + tabs.length) % tabs.length],
+          Home: tabs[0],
+          End: tabs[tabs.length - 1],
+        }[event.key];
+        if (!target) return;
+        event.preventDefault();
+        select(target);
+        target.focus();
+      });
+    });
+
+    window.addEventListener('hashchange', selectFromHash);
+    // A second click on the same link does not change the hash, so hashchange does not fire.
+    document.addEventListener('click', (event) => {
+      const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+      if (link?.hash === location.hash) selectFromHash();
+    });
+    selectFromHash();
+  });
+</script>

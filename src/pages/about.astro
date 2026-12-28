@@ -1,0 +1,51 @@
+---
+import ClosingCta from '../components/ClosingCta.astro';
+import FounderList from '../components/FounderList.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="About Cross Ledger | Bookkeeper Placement for US Accounting Firms"
+  description="Cross Ledger was founded by a career Assurance accountant and an entrepreneur to connect US accounting firms and small businesses with Latin American bookkeepers and staff accountants."
+  path="/about.html"
+  bookingBar
+>
+  <PageIntro title="The team behind Cross Ledger">
+    <p>
+      We place bookkeepers and staff accountants. That's the entire offer. We're deliberately narrow
+      because that's how we go deep on the skill profile.
+    </p>
+  </PageIntro>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="sr-only">Founders</h2>
+      <FounderList />
+    </div>
+  </section>
+
+  <section class="section border-t border-rule bg-white">
+    <div class="wrap grid gap-9 md:grid-cols-2 md:gap-14">
+      <div class="reveal">
+        <h2 class="h-section text-brown">Why two founders</h2>
+        <p class="mt-4 text-lg text-ink-soft">
+          The combination is the company: someone who knows what good accounting work actually looks
+          like, and someone who knows how to build the tools and operations to deliver it at scale.
+        </p>
+      </div>
+      <div class="reveal">
+        <h2 class="h-section text-brown">Why we built this</h2>
+        <p class="mt-4 text-lg text-ink-soft">
+          We started Cross Ledger because we know what Latin American professionals are capable of.
+          What's been missing is a way to get those professionals in front of US firms and small
+          businesses without the friction of time zones, bad sourcing, or expensive intermediaries.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <ClosingCta title="Let's talk">
+    Book a free discovery call and tell us what you need. We'll tell you exactly what we can do.
+  </ClosingCta>
+</Base>

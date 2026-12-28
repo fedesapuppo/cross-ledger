@@ -1,0 +1,34 @@
+---
+import { site } from '../data/site';
+import Legal from '../layouts/Legal.astro';
+---
+
+<Legal
+  heading="Terms of Service"
+  description="Terms for Cross Ledger placement services: the one-time placement fee, the six-month replacement guarantee, confidentiality, and your relationship with placed candidates."
+  path="/terms.html"
+>
+  <h2>1. Services</h2>
+  <p>Cross Ledger LLC ("Cross Ledger," "we," "us") provides bookkeeper and staff accountant placement services. We source, vet, and present candidates from Latin America to US-based businesses. We charge a one-time placement fee upon successful hire.</p>
+
+  <h2>2. Placement Fee</h2>
+  <p>The placement fee is due upon a confirmed hire. The exact fee is quoted during the discovery call and confirmed in writing before any candidate is presented. If no candidate is hired, no fee is owed.</p>
+
+  <h2>3. Replacement Guarantee</h2>
+  <p>If a placed candidate is terminated in good faith within six (6) months of their start date, Cross Ledger will source a replacement candidate at no additional placement fee. This guarantee applies once per placement.</p>
+
+  <h2>4. Your Relationship with Placed Candidates</h2>
+  <p>You hire the bookkeeper directly. Cross Ledger is not a party to the employment or contractor relationship between you and the placed candidate. You are responsible for compliance with all applicable labor and tax laws.</p>
+
+  <h2>5. Confidentiality</h2>
+  <p>Both parties agree to keep confidential any proprietary information shared during the placement process. Candidate information shared with you is for evaluation purposes only and may not be shared with third parties.</p>
+
+  <h2>6. Limitation of Liability</h2>
+  <p>Cross Ledger's total liability arising from or related to these terms shall not exceed the placement fee paid. Cross Ledger is not liable for the performance, conduct, or actions of placed candidates.</p>
+
+  <h2>7. Governing Law</h2>
+  <p>These terms are governed by the laws of the State of Wyoming, USA.</p>
+
+  <h2>8. Contact</h2>
+  <p>For questions about these terms, contact us at <a href={`mailto:${site.email}`} class="link">{site.email}</a> or <a href="mailto:marcos.mazzini@crossledger.net" class="link">marcos.mazzini@crossledger.net</a>.</p>
+</Legal>

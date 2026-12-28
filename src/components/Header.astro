@@ -1,0 +1,90 @@
+---
+import { Image } from 'astro:assets';
+import mark from '../assets/mark.png';
+import { mainNav, type PagePath } from '../data/site';
+import BookButton from './BookButton.astro';
+
+interface Props {
+  path: PagePath;
+}
+
+const { path } = Astro.props;
+const current = (href: string) => (href === path ? 'page' : undefined);
+---
+
+<header class="sticky top-0 z-40 border-b border-rule bg-cream">
+  <div class="wrap flex h-[4.5rem] items-center justify-between gap-4">
+    <a href="/" class="flex shrink-0 items-center gap-3">
+      <Image src={mark} alt="" width={64} densities={[1, 2]} loading="eager" class="h-11 w-auto" />
+      <span class="text-xl font-extrabold tracking-tight text-ink">Cross Ledger</span>
+    </a>
+
+    <nav aria-label="Main" class="hidden items-center gap-6 lg:flex">
+      {
+        mainNav.map((item) => (
+          <a href={item.href} aria-current={current(item.href)} class="nav-link">
+            {item.label}
+          </a>
+        ))
+      }
+      <BookButton label="Book a 30-minute call" />
+    </nav>
+
+    <details class="menu lg:hidden" data-menu>
+      <summary class="flex h-12 items-center rounded-lg border border-rule px-4 font-bold text-brown">
+        Menu
+      </summary>
+      <nav
+        aria-label="Main"
+        class="absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-rule bg-cream px-5 pb-5 shadow-lg"
+      >
+        {
+          [...mainNav, { href: '/faq.html', label: 'FAQ' }].map((item) => (
+            <a
+              href={item.href}
+              aria-current={current(item.href)}
+              class="block border-b border-rule py-3.5 font-semibold text-ink aria-[current]:text-copper"
+            >
+              {item.label}
+            </a>
+          ))
+        }
+        <BookButton class="mt-4 w-full" />
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .nav-link {
+    padding-block: 0.6rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-ink-soft);
+    border-bottom: 2px solid transparent;
+  }
+
+  .nav-link:hover,
+  .nav-link[aria-current] {
+    color: var(--color-brown);
+    border-color: var(--color-copper);
+  }
+</style>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('[data-menu]')!;
+
+  menu.addEventListener('click', (event) => {
+    if ((event.target as Element).closest('a')) menu.open = false;
+  });
+
+  menu.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !menu.contains(event.relatedTarget as Node)) menu.open = false;
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !menu.open) return;
+    menu.open = false;
+    menu.querySelector('summary')!.focus();
+  });
+</script>

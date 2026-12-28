@@ -1,0 +1,29 @@
+---
+/** A block that starts closed on phones, to keep the page short, and is always open on wide screens. */
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<details data-wide-open>
+  <summary class="btn btn-outline w-full md:hidden">{label}</summary>
+  <div class="mt-4 md:mt-0"><slot /></div>
+</details>
+
+<script>
+  const wide = window.matchMedia('(min-width: 768px)');
+  const blocks = document.querySelectorAll<HTMLDetailsElement>('[data-wide-open]');
+  const sync = () => blocks.forEach((block) => (block.open = wide.matches));
+
+  wide.addEventListener('change', sync);
+  sync();
+</script>
+
+<style>
+  /* Without JavaScript the summary is the only way to open the block, so keep it visible. */
+  :global(html:not(.js)) summary {
+    display: inline-flex;
+  }
+</style>
