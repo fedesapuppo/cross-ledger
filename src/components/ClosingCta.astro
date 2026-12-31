@@ -20,6 +20,10 @@ const { title } = Astro.props;
       <p class="text-sm text-cream/85">
         Prefer email? <a href={`mailto:${site.email}`} class="link">{site.email}</a>
       </p>
+      <p class="text-sm text-cream/85">
+        Prefer to talk? <a href={site.phoneUrl} class="link">{site.phone}</a> or
+        <a href={site.whatsappUrl} target="_blank" rel="noopener" class="link">WhatsApp</a>
+      </p>
     </div>
   </div>
 </section>

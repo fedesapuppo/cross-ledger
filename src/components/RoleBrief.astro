@@ -26,6 +26,10 @@ const choices = [
         Prefer email? Fill in the brief, or write to
         <a href={`mailto:${site.email}`} class="link inline-block">{site.email}</a>.
       </p>
+      <p class="mt-2 text-cream/85">
+        Prefer to talk? <a href={site.phoneUrl} class="link inline-block">{site.phone}</a> or
+        <a href={site.whatsappUrl} target="_blank" rel="noopener" class="link inline-block">WhatsApp</a>.
+      </p>
     </div>
 
     <WideOpen label="Prepare a role brief by email">
