@@ -76,12 +76,23 @@ test('the booking page is for clients only', async ({ page }) => {
   await expect(page.locator('main')).not.toContainText(/looking for work/i);
 });
 
-test('the built HTML has no private number and no placeholders', async () => {
+test('the built HTML shows only the public US number and no placeholders', async () => {
+  // Written out on purpose: any other number, phone link or WhatsApp link must fail.
+  const publicContact = [
+    '"tel:+15126771745"',
+    '"https://wa.me/15126771745"',
+    '>+1 (512) 677-1745<',
+    '>WhatsApp<',
+  ];
   const files = (await readdir('dist', { recursive: true })).filter((file) => file.endsWith('.html'));
 
   expect(files).toHaveLength(pagePaths.length);
   for (const file of files) {
-    const html = await readFile(`dist/${file}`, 'utf8');
+    let html = await readFile(`dist/${file}`, 'utf8');
+    for (const contact of publicContact) {
+      expect(html, file).toContain(contact);
+      html = html.replaceAll(contact, contact.startsWith('>') ? '><' : '""');
+    }
     expect(html, file).not.toMatch(/whatsapp|wa\.me|tel:|a completar|lorem ipsum/i);
     const text = html.replace(/<(script|style).*?<\/\1>/gs, '').replace(/<[^>]+>/g, '|');
     expect(text, `${file} shows a phone number`).not.toMatch(/(\d[ .()-]{0,2}){10,}/);
